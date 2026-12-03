@@ -99,7 +99,7 @@ function App() {
       </header>
 
       <section className="hero">
-        <div className="eyebrow"><span className="live-dot" /> 게시찬</div>
+        <div className="eyebrow"><span className="live-dot" /> 팀명 공모전</div>
         <h1>일본 비전트립의<br /><em>이름을 지어주세요.</em></h1>
         <p>2027 일본 비전트립의 정식 팀명은??</p>
         <button className="primary-button hero-button" onClick={() => { setShowForm(true); setError(""); }}>
