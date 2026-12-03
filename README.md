@@ -1,4 +1,4 @@
-# 함께 쓰는 게시판 (Open Board)
+# 2027 일비트 팀명 공모전 (Open Board)
 
 제목과 본문을 누구나 작성할 수 있는 공개 게시판입니다. React + Vite + Supabase로 구성되어 있으며, 실제 게시글은 Supabase 데이터베이스에 저장됩니다.
 
