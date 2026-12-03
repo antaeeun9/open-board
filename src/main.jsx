@@ -98,7 +98,7 @@ function App() {
 
       <section className="hero">
         <div className="eyebrow"><span className="live-dot" /> OPEN COMMUNITY</div>
-        <h1>일본 비전트립의<br /><em>이름을 지어주세요</em></h1>
+        <h1>일본 비전트립의<br /><em>이름을 지어줘요</em></h1>
         <p>2027 일본 비전트립의 팀명은??</p>
         <button className="primary-button hero-button" onClick={() => { setShowForm(true); setError(""); }}>
           <Plus size={18} /> 글 작성하기
