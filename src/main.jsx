@@ -94,12 +94,14 @@ function App() {
         <a className="brand" href="/">
           <span className="brand-mark"><MessageSquareText size={19} /></span>
           <span>2027 일본 비전트립</span>
+        </a>
+        <span className="top-caption">2027 수원성 청년공동체</span>
       </header>
 
       <section className="hero">
-        <div className="eyebrow"><span className="live-dot" /> OPEN COMMUNITY</div>
-        <h1>일본 비전트립의<br /><em>이름을 지어주세요</em></h1>
-        <p>2027 일본 비전트립의 팀명은??</p>
+        <div className="eyebrow"><span className="live-dot" /> 게시찬</div>
+        <h1>일본 비전트립의<br /><em>이름을 지어주세요.</em></h1>
+        <p>2027 일본 비전트립의 정식 팀명은??</p>
         <button className="primary-button hero-button" onClick={() => { setShowForm(true); setError(""); }}>
           <Plus size={18} /> 글 작성하기
         </button>
@@ -149,7 +151,7 @@ function App() {
         )}
       </section>
 
-      <footer><span>2027 일본 비전트립</span><span>서로를 존중하는 글을 남겨주세요.</span></footer>
+      <footer><span>2027 일본 비전트립</span><span>자유롭게 의견을 남겨주세요.</span></footer>
 
       {showForm && (
         <div className="modal-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setShowForm(false); }}>
