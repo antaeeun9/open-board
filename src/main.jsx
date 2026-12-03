@@ -94,8 +94,6 @@ function App() {
         <a className="brand" href="/">
           <span className="brand-mark"><MessageSquareText size={19} /></span>
           <span>2027 일본 비전트립</span>
-        </a>
-        <span className="top-caption">함께 쓰고, 함께 읽는 공간</span>
       </header>
 
       <section className="hero">
