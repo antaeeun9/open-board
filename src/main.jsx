@@ -166,7 +166,7 @@ function App() {
         )}
       </section>
 
-      <footer><span>2027 일본 비전트립</span><span>서로를 존중하는 글을 남겨주세요.</span></footer>
+      <footer><span>2027 일본 비전트립</span>
 
       {selectedPost && (
         <div
