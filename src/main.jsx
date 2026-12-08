@@ -24,6 +24,7 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [showForm, setShowForm] = useState(false);
+  const [selectedPost, setSelectedPost] = useState(null);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
 
@@ -99,7 +100,7 @@ function App() {
       </header>
 
       <section className="hero">
-        <div className="eyebrow"><span className="live-dot" /> 팀명 공모전</div>
+        <div className="eyebrow"><span className="live-dot" /> OPEN COMMUNITY</div>
         <h1>일본 비전트립의<br /><em>이름을 지어주세요.</em></h1>
         <p>2027 일본 비전트립의 정식 팀명은??</p>
         <button className="primary-button hero-button" onClick={() => { setShowForm(true); setError(""); }}>
@@ -137,7 +138,21 @@ function App() {
         ) : (
           <div className="post-grid">
             {filteredPosts.map((post, index) => (
-              <article className="post-card" key={post.id}>
+              <article
+                className="post-card"
+                key={post.id}
+                onClick={() => setSelectedPost(post)}
+                onKeyDown={e => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setSelectedPost(post);
+                  }
+                }}
+                role="button"
+                tabIndex={0}
+                aria-label={`${post.title} 게시글 전체 보기`}
+                style={{ cursor: "pointer" }}
+              >
                 <div className="post-topline">
                   <span className="post-number">NOTE {String(posts.length - index).padStart(2, "0")}</span>
                   <span className="post-date"><Clock3 size={13} /> {formatDate(post.created_at)}</span>
@@ -151,7 +166,72 @@ function App() {
         )}
       </section>
 
-      <footer><span>2027 일본 비전트립</span><span>자유롭게 의견을 남겨주세요.</span></footer>
+      <footer><span>2027 일본 비전트립</span><span>서로를 존중하는 글을 남겨주세요.</span></footer>
+
+      {selectedPost && (
+        <div
+          className="modal-backdrop"
+          onMouseDown={e => { if (e.target === e.currentTarget) setSelectedPost(null); }}
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 1000,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "20px",
+            background: "rgba(15, 23, 42, 0.58)"
+          }}
+        >
+          <section
+            className="compose post-reader"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="post-reader-title"
+            style={{
+              width: "min(760px, 100%)",
+              maxHeight: "88vh",
+              overflowY: "auto",
+              background: "#fff",
+              borderRadius: "18px",
+              padding: "28px",
+              boxSizing: "border-box"
+            }}
+          >
+            <div className="compose-head" style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "16px" }}>
+              <div>
+                <div className="section-kicker">POST DETAIL</div>
+                <h2 id="post-reader-title" style={{ marginTop: "8px", overflowWrap: "anywhere" }}>{selectedPost.title}</h2>
+                <div style={{ marginTop: "10px", color: "#64748b", fontSize: "13px" }}>
+                  {selectedPost.author || "익명"} · {formatDate(selectedPost.created_at)}
+                </div>
+              </div>
+              <button className="icon-button" onClick={() => setSelectedPost(null)} aria-label="게시글 닫기">
+                <X size={19} />
+              </button>
+            </div>
+            <div
+              className="post-reader-body"
+              style={{
+                marginTop: "24px",
+                paddingTop: "22px",
+                borderTop: "1px solid #e2e8f0",
+                color: "#334155",
+                fontSize: "15px",
+                lineHeight: 1.9,
+                whiteSpace: "pre-wrap",
+                overflowWrap: "anywhere",
+                wordBreak: "break-word"
+              }}
+            >
+              {selectedPost.body}
+            </div>
+            <div style={{ display: "flex", justifyContent: "flex-end", marginTop: "24px" }}>
+              <button className="primary-button" onClick={() => setSelectedPost(null)}>닫기</button>
+            </div>
+          </section>
+        </div>
+      )}
 
       {showForm && (
         <div className="modal-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setShowForm(false); }}>
